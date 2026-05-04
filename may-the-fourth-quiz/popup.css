@@ -1,0 +1,265 @@
+/* ============================================
+   WHICH SIDE ARE YOU? — May the Fourth Quiz
+   MVP v1.0.0
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  height: 520px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #000;
+  color: #ffd700;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- STARFIELD CANVAS ---------- */
+#starfield {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* ---------- SCREENS ---------- */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- INTRO SCREEN ---------- */
+.crawl-title {
+  font-size: 32px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #aaa;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.description {
+  font-size: 14px;
+  color: #ccc;
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #000;
+  border: none;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #ffd700;
+  border: 1px solid #ffd700;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 215, 0, 0.1);
+}
+
+/* ---------- QUIZ SCREEN ---------- */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #222;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.question-counter {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.question-text {
+  font-size: 16px;
+  color: #ffd700;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  min-height: 48px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.answers-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-btn {
+  width: 100%;
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #eee;
+  padding: 12px 16px;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.answer-btn:hover {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: #ffd700;
+  transform: translateX(4px);
+}
+
+/* ---------- RESULT SCREEN ---------- */
+#screen-result {
+  justify-content: flex-start;
+  padding-top: 30px;
+}
+
+.result-emoji {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.result-title {
+  font-size: 26px;
+  font-weight: 900;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  margin-bottom: 8px;
+}
+
+.result-description {
+  font-size: 13px;
+  color: #ccc;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  max-width: 330px;
+}
+
+.result-breakdown {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.breakdown-label {
+  width: 100px;
+  color: #aaa;
+  text-align: right;
+  padding-right: 10px;
+  flex-shrink: 0;
+}
+
+.breakdown-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #222;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 8px;
+}
+
+.breakdown-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.breakdown-pct {
+  width: 36px;
+  color: #888;
+  font-size: 11px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.copy-confirmation {
+  font-size: 11px;
+  color: #4caf50;
+  margin-top: 8px;
+  height: 16px;
+}
+
+/* ---------- ARCHETYPE COLORS ---------- */
+.color-jedi        { background: #4a9eff; }
+.color-sith        { background: #ff3333; }
+.color-smuggler    { background: #ff8c00; }
+.color-droid       { background: #aaaaaa; }
+.color-bountyhunter{ background: #22cc66; }

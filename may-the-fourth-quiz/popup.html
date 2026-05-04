@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Side Are You?</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <!-- INTRO SCREEN -->
+  <div id="screen-intro" class="screen active">
+    <h1 class="crawl-title">Which Side<br/>Are You?</h1>
+    <p class="subtitle">May the Fourth Be With You</p>
+    <p class="description">Answer 5 questions to discover your galactic archetype.</p>
+    <button id="btn-start" class="btn-primary">Begin Your Destiny</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="screen">
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <p id="question-counter" class="question-counter">Question 1 of 5</p>
+    <h2 id="question-text" class="question-text"></h2>
+    <div id="answers-container" class="answers-container"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen">
+    <div id="result-emoji" class="result-emoji"></div>
+    <h2 id="result-title" class="result-title"></h2>
+    <p id="result-description" class="result-description"></p>
+    <div id="result-breakdown" class="result-breakdown"></div>
+    <div class="result-actions">
+      <button id="btn-copy" class="btn-secondary">📋 Copy Result</button>
+      <button id="btn-retake" class="btn-primary">🔄 Retake Quiz</button>
+    </div>
+    <p id="copy-confirmation" class="copy-confirmation"></p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
